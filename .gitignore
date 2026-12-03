@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+*.so
+*.pt
+*.pth
+*.tar
+*.ckpt
+*.zip
+/assets/
+/data/
+/outputs/
+/deps/

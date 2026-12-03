@@ -1,0 +1,72 @@
+diff --git a/setup.py b/setup.py
+index 452ea57..996a4ef 100644
+--- a/setup.py
++++ b/setup.py
+@@ -178,7 +178,7 @@ else:
+ if "darwin" in platform:
+     CC_FLAGS += ["-stdlib=libc++", "-std=c++17"]
+ 
+-NVCC_FLAGS += ["--expt-relaxed-constexpr", "--expt-extended-lambda"]
++NVCC_FLAGS += ["--expt-relaxed-constexpr", "--expt-extended-lambda", "-DCCCL_DISABLE_NVTX"]
+ FAST_MATH, argv = _argparse("--fast_math", argv)
+ if FAST_MATH:
+     NVCC_FLAGS.append("--use_fast_math")
+diff --git a/src/3rdparty/concurrent_unordered_map.cuh b/src/3rdparty/concurrent_unordered_map.cuh
+index ed8e1b2..853373c 100644
+--- a/src/3rdparty/concurrent_unordered_map.cuh
++++ b/src/3rdparty/concurrent_unordered_map.cuh
+@@ -26,6 +26,7 @@
+ #include <cudf/utilities/error.hpp>
+ 
+ #include <thrust/pair.h>
++#include <thrust/execution_policy.h>
+ #include <thrust/count.h>
+ 
+ #include <functional>
+diff --git a/src/coordinate_map_gpu.cu b/src/coordinate_map_gpu.cu
+index fb7325d..91553dc 100644
+--- a/src/coordinate_map_gpu.cu
++++ b/src/coordinate_map_gpu.cu
+@@ -32,6 +32,8 @@
+ #include "sharedmem.cuh"
+ 
+ #include <thrust/copy.h>
++#include <thrust/remove.h>
++#include <thrust/unique.h>
+ #include <thrust/execution_policy.h>
+ #include <thrust/iterator/counting_iterator.h>
+ #include <thrust/iterator/transform_iterator.h>
+diff --git a/src/coordinate_map_gpu.cuh b/src/coordinate_map_gpu.cuh
+index 15228c4..3936cf1 100644
+--- a/src/coordinate_map_gpu.cuh
++++ b/src/coordinate_map_gpu.cuh
+@@ -136,9 +136,12 @@ public:
+       LOG_DEBUG("Reserve map of",
+                 compute_hash_table_size(size, m_hashtable_occupancy),
+                 "for concurrent_unordered_map of size", size);
+-      m_map = map_type::create(
++      auto new_map = map_type::create(
+           compute_hash_table_size(size, m_hashtable_occupancy),
+           m_unused_element, m_unused_key, m_hasher, m_equal, m_map_allocator);
++      // Avoid libstdc++ unique_ptr-to-shared_ptr ADL conflict with cuda::std.
++      auto deleter = new_map.get_deleter();
++      m_map = std::shared_ptr<map_type>(new_map.release(), std::move(deleter));
+       LOG_DEBUG("Done concurrent_unordered_map creation");
+       CUDA_TRY(cudaStreamSynchronize(0));
+       m_capacity = size;
+diff --git a/src/spmm.cu b/src/spmm.cu
+index 8891a56..2722796 100644
+--- a/src/spmm.cu
++++ b/src/spmm.cu
+@@ -28,6 +28,11 @@
+ #include "math_functions.cuh"
+ 
+ #include <cusparse.h>
++#include <thrust/execution_policy.h>
++#include <thrust/sort.h>
++#include <thrust/reduce.h>
++#include <thrust/iterator/zip_iterator.h>
++#include <thrust/tuple.h>
+ 
+ #include <ATen/core/Tensor.h>
+ #include <ATen/cuda/CUDAContext.h>

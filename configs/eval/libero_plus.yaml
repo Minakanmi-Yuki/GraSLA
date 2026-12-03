@@ -1,0 +1,11 @@
+benchmark: libero_plus
+gpus: [0, 1, 2, 3]
+weights: ema
+ema_decay: 0.999
+batch_size: 1
+action_horizon: 12
+execution_steps: 12
+wait_steps: 10
+seed: 7
+max_steps_multiplier: 3
+rollouts_per_task: 1

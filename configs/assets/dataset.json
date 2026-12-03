@@ -1,0 +1,209 @@
+{
+  "repository": "jibaoyuan/GraSLA-LIBERO",
+  "manifest": {
+    "size": 1120620,
+    "sha256": "78665d33a92030fa378b19cb9b24032d0768f761e4967f071ccc1c604fa6b031"
+  },
+  "shards": [
+    {
+      "path": "shards/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.tar",
+      "size": 3856046080,
+      "sha256": "0f8c2a466beced42e041b88fc4aaad829885a5cf90647654e107dcb4f3dffc1a"
+    },
+    {
+      "path": "shards/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.tar",
+      "size": 2672435200,
+      "sha256": "38d3e2e68604d729bee7f760cc62e723b173dbb37b502efa4b5f99171006707b"
+    },
+    {
+      "path": "shards/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.tar",
+      "size": 3427809280,
+      "sha256": "8d7f4e583800a8d4550aa4aefffcc7710c23ba99009a00806dda096153b183ac"
+    },
+    {
+      "path": "shards/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.tar",
+      "size": 3769579520,
+      "sha256": "4f6fbb0226a00d6c6fb788fde4a17d41d32c040152aabc086f3a5c15edb811db"
+    },
+    {
+      "path": "shards/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.tar",
+      "size": 3724707840,
+      "sha256": "850023779d0883e1bd1beeb8292bf7811e5bdac584a62321717487416c9a53b5"
+    },
+    {
+      "path": "shards/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.tar",
+      "size": 3558051840,
+      "sha256": "00f3def805a29f4b0d4247eec8ddaa0222590cad422eab0122ac63ac9f707323"
+    },
+    {
+      "path": "shards/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.tar",
+      "size": 4089026560,
+      "sha256": "62485b06db456e699d44d649d342677a0677e319ff208e56b5a500f8a8815d9b"
+    },
+    {
+      "path": "shards/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.tar",
+      "size": 3449159680,
+      "sha256": "ecd5c5089fce0081e7d5bf5ae596dc7f10e8311c6c20253750ad027867e55891"
+    },
+    {
+      "path": "shards/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.tar",
+      "size": 3025213440,
+      "sha256": "8dca0aae7e51976cdffaa3d8cd2a9b09a10b8f84efba4efa5f43a2007729ead9"
+    },
+    {
+      "path": "shards/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.tar",
+      "size": 3076741120,
+      "sha256": "06dbc8feef1a65f7e1bebd5d311083bed3180a20847d9d5066e34f0467c50eaa"
+    },
+    {
+      "path": "shards/libero_goal/open_the_middle_drawer_of_the_cabinet.tar",
+      "size": 2424668160,
+      "sha256": "64ee4a1ad42f43ededa8fca2e6100793a31c857471721bef1712198821e27507"
+    },
+    {
+      "path": "shards/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.tar",
+      "size": 2497269760,
+      "sha256": "a9b55093d0f16b2c9f4b4b115b2c9cec79d2b126849f6649a2701c10821406b9"
+    },
+    {
+      "path": "shards/libero_goal/push_the_plate_to_the_front_of_the_stove.tar",
+      "size": 1392783360,
+      "sha256": "cc0764f1a9eea31c8af85e0fe4e746a5a295889b50ddc2aaac673f84e359e5be"
+    },
+    {
+      "path": "shards/libero_goal/put_the_bowl_on_the_plate.tar",
+      "size": 1543802880,
+      "sha256": "9d95e4f00a9674245544ca61fbc3918b4cde2eefe7685e907fa18b394beda8a3"
+    },
+    {
+      "path": "shards/libero_goal/put_the_bowl_on_the_stove.tar",
+      "size": 1673246720,
+      "sha256": "2a883374bf7eaca43dbf4b558a496539d48a480b8a656bb559f83511b32c92df"
+    },
+    {
+      "path": "shards/libero_goal/put_the_bowl_on_top_of_the_cabinet.tar",
+      "size": 1637908480,
+      "sha256": "0dc478f8227f81aed30c188171fc69c20db7814afa59f1d2ed7815906cfe188e"
+    },
+    {
+      "path": "shards/libero_goal/put_the_cream_cheese_in_the_bowl.tar",
+      "size": 1335429120,
+      "sha256": "eb1aa9d7381f1ca412af0fdf203190a19567499a7daa531bfc173ed3a390168a"
+    },
+    {
+      "path": "shards/libero_goal/put_the_wine_bottle_on_the_rack.tar",
+      "size": 2689218560,
+      "sha256": "21da00e69d82230306a6023121ba63111c8697eef127b076b35ed8aed91d5064"
+    },
+    {
+      "path": "shards/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.tar",
+      "size": 2027816960,
+      "sha256": "1b6f4f7f3bb40be92d01f605bd51dad4b2ff8bbe4e1113196d847bd169dccce6"
+    },
+    {
+      "path": "shards/libero_goal/turn_on_the_stove.tar",
+      "size": 1493811200,
+      "sha256": "5539e3495eb54050c29a14428cff6eed6e7c593dfaa018d688db65e6491eced0"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.tar",
+      "size": 2552729600,
+      "sha256": "4b94f1f9dca8bf73e9758316604cc42a5e34035fc859cc5a819b78e600b756ba"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.tar",
+      "size": 2471659520,
+      "sha256": "a0ada3b1f32fd2c40370641f0e697b32a598bf423b683ea527dfe0f50b3645dc"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_butter_and_place_it_in_the_basket.tar",
+      "size": 2489487360,
+      "sha256": "7197faa76a170e71d7682263f46ce031d8509da09d1463cbb6cabfa48d5db251"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.tar",
+      "size": 2847488000,
+      "sha256": "2cbe3dae697ee7d9e4f651af6cccf57312a93c02ea893ab2c4e1ca3e64e9bea0"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.tar",
+      "size": 2189230080,
+      "sha256": "1ae726f86a29bf393381dddc778a81ed7ef92ff60368a2f969565640718d7f8c"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket.tar",
+      "size": 2623109120,
+      "sha256": "a551e59b9f3c4376241cc76e7970e667fa64ff80867043af72a6077f3a44c5ce"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_milk_and_place_it_in_the_basket.tar",
+      "size": 2290083840,
+      "sha256": "64fc1ec07db4112593b59cab384b8862d2d871b66b8b97263dd35e4eb3fff791"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.tar",
+      "size": 2303109120,
+      "sha256": "7396007ef43061a3c466a23939ba2c9efd3dbf3cf1d8711d59c7beb6d70ccce6"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.tar",
+      "size": 2337607680,
+      "sha256": "1637ac944f56eb71e567ab135bccfa65782ebad5467c7e0f2ac2b8a327c8bb0e"
+    },
+    {
+      "path": "shards/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.tar",
+      "size": 2137016320,
+      "sha256": "c628edd19b10ecf89a86d32f8ca755f754e2bc249cc47d878dab989867c39933"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.tar",
+      "size": 1489111040,
+      "sha256": "4aa48f2b47616cc45a3039261aedfeb51c5ca196c8ccf7af9f74e3408ed847cb"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.tar",
+      "size": 1757112320,
+      "sha256": "81974a3130d13d2a853fde91c74a3d738414710ccc93ca19776a9ecbbff11c90"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.tar",
+      "size": 2069626880,
+      "sha256": "217c4d229b36eb35241daee40dc0cb3aeefb74750898f115213bb1f67c65db5f"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.tar",
+      "size": 1800673280,
+      "sha256": "dbf8a831553e0218077dc9719eca4bce8585cc790fbf05526e0c85eff955146f"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.tar",
+      "size": 1820487680,
+      "sha256": "0edfedb14fc1c199c746c26b72917d113c2ee40ddd2e882d2df101ec94a97c79"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.tar",
+      "size": 1916047360,
+      "sha256": "a1efe0d4f8152654993e794ac106361bc6aa092207353280bd2bb4d97f94db56"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.tar",
+      "size": 1319024640,
+      "sha256": "af18f016649bdfd3164e8f3e3455739491fd394b1145434e9fc9e89dbd2f383f"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.tar",
+      "size": 1453496320,
+      "sha256": "3c213e2cfdf3b0d3b6a7c971bf84cf20ff2ac79410ec9d69a2d8dcaec0ab75e1"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.tar",
+      "size": 1527275520,
+      "sha256": "6926a89dbb601723bd2e77b7078b50867999df01a7e4a4ae7f9888012808923f"
+    },
+    {
+      "path": "shards/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.tar",
+      "size": 2111600640,
+      "sha256": "3536dafc5683475ad65c3a7564d64ff334f6507a5012acf3b7dd5f042b9b99d2"
+    }
+  ]
+}

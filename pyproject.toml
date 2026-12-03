@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grasla"
+version = "0.1.0"
+description = "Spatial-language-action policy with grasp hypotheses as geometric priors"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24", "torch>=2.3", "transformers>=4.40,<5", "PyYAML", "scipy"]
+
+[project.optional-dependencies]
+utonia = ["addict", "timm>=1", "huggingface-hub", "einops", "packaging"]
+libero = ["h5py", "Pillow", "robosuite==1.4.1"]
+test = ["pytest>=7"]
+
+[project.scripts]
+grasla-train = "grasla.train:main"
+grasla-infer = "grasla.infer:main"
+grasla-eval-libero = "scripts.eval_libero:main"
+grasla-eval-libero-plus = "scripts.eval_libero_plus:main"
+grasla-eval-libero-pro = "scripts.eval_libero_pro:main"
+
+[tool.setuptools.packages.find]
+include = ["grasla", "grasla.*", "benchmarks", "benchmarks.*", "scripts"]
+namespaces = false
+
+[tool.setuptools.package-data]
+grasla = ["observation.json", "rope_cuda.cpp", "rope_cuda.cu"]
+"benchmarks.libero_plus" = ["*.json", "**/*.json", "overlay/**/*.py"]
+"benchmarks.libero_pro" = ["*.json", "**/*.json", "overlay/**/*.py"]
+
+[tool.setuptools.data-files]
+"share/grasla" = ["THIRD_PARTY_NOTICES.md", "licenses/TurboVLA-Apache-2.0.txt"]
+"share/grasla/configs" = ["configs/train_libero_4gpu.yaml"]
+"share/grasla/configs/stats" = ["configs/stats/*.json"]
+"share/grasla/configs/eval" = ["configs/eval/*.yaml", "configs/eval/*.json"]
+"share/grasla/configs/assets" = ["configs/assets/*.json"]
+
+"share/grasla/third_party/Utonia" = ["third_party/Utonia/LICENSE", "third_party/Utonia/setup.py"]
+"share/grasla/third_party/Utonia/utonia" = ["third_party/Utonia/utonia/*.py"]
+"share/grasla/third_party/Utonia/utonia/serialization" = ["third_party/Utonia/utonia/serialization/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,1002 @@
+[
+  [
+    "base/libero_spatial/00",
+    "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+    22
+  ],
+  [
+    "object/libero_spatial/00",
+    "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+    22
+  ],
+  [
+    "position/libero_spatial/00",
+    "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+    22
+  ],
+  [
+    "semantic/libero_spatial/00",
+    "lift the black bowl between the plate and ramekin and set it on the plate",
+    19
+  ],
+  [
+    "task/libero_spatial/00",
+    "pick the akita black bowl not between the plate and the ramekin and place it on the plate",
+    23
+  ],
+  [
+    "base/libero_spatial/01",
+    "pick the akita black bowl next to the ramekin and place it on the plate",
+    20
+  ],
+  [
+    "object/libero_spatial/01",
+    "pick the akita black bowl next to the ramekin and place it on the plate",
+    20
+  ],
+  [
+    "position/libero_spatial/01",
+    "pick the akita black bowl next to the ramekin and place it on the plate",
+    20
+  ],
+  [
+    "semantic/libero_spatial/01",
+    "take black bowl next to ramekin and place on plate",
+    14
+  ],
+  [
+    "task/libero_spatial/01",
+    "pick the akita black bowl next to the cookie box and place it on the plate",
+    19
+  ],
+  [
+    "base/libero_spatial/02",
+    "pick the akita black bowl from table center and place it on the plate",
+    17
+  ],
+  [
+    "object/libero_spatial/02",
+    "pick the akita black bowl from table center and place it on the plate",
+    17
+  ],
+  [
+    "position/libero_spatial/02",
+    "pick the akita black bowl from table center and place it on the plate",
+    17
+  ],
+  [
+    "semantic/libero_spatial/02",
+    "lift the black bowl from the table center and put it on the plate",
+    16
+  ],
+  [
+    "task/libero_spatial/02",
+    "pick the akita black bowl next to the plate and place it on the plate",
+    18
+  ],
+  [
+    "base/libero_spatial/03",
+    "pick the akita black bowl on the cookies box and place it on the plate",
+    18
+  ],
+  [
+    "object/libero_spatial/03",
+    "pick the akita black bowl on the cookies box and place it on the plate",
+    18
+  ],
+  [
+    "position/libero_spatial/03",
+    "pick the akita black bowl on the cookies box and place it on the plate",
+    18
+  ],
+  [
+    "semantic/libero_spatial/03",
+    "lift black bowl from cookie box and put it on plate",
+    13
+  ],
+  [
+    "task/libero_spatial/03",
+    "pick the akita black bowl on the top of the cabinet and place it on the plate",
+    20
+  ],
+  [
+    "base/libero_spatial/04",
+    "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+    22
+  ],
+  [
+    "object/libero_spatial/04",
+    "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+    22
+  ],
+  [
+    "position/libero_spatial/04",
+    "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+    22
+  ],
+  [
+    "semantic/libero_spatial/04",
+    "take the black bowl from the top drawer and put it on plate",
+    15
+  ],
+  [
+    "task/libero_spatial/04",
+    "pick the akita black bowl on the top of the wooden cabinet and place it on the plate",
+    21
+  ],
+  [
+    "base/libero_spatial/05",
+    "pick the akita black bowl on the ramekin and place it on the plate",
+    19
+  ],
+  [
+    "object/libero_spatial/05",
+    "pick the akita black bowl on the ramekin and place it on the plate",
+    19
+  ],
+  [
+    "position/libero_spatial/05",
+    "pick the akita black bowl on the ramekin and place it on the plate",
+    19
+  ],
+  [
+    "semantic/libero_spatial/05",
+    "grab black bowl on ramekin and set it on plate",
+    14
+  ],
+  [
+    "task/libero_spatial/05",
+    "pick the akita black bowl on the cookie box and place it on the plate",
+    18
+  ],
+  [
+    "base/libero_spatial/06",
+    "pick the akita black bowl next to the cookies box and place it on the plate",
+    19
+  ],
+  [
+    "object/libero_spatial/06",
+    "pick the akita black bowl next to the cookies box and place it on the plate",
+    19
+  ],
+  [
+    "position/libero_spatial/06",
+    "pick the akita black bowl next to the cookies box and place it on the plate",
+    19
+  ],
+  [
+    "semantic/libero_spatial/06",
+    "grab the black bowl beside the cookie box and set it on plate",
+    15
+  ],
+  [
+    "task/libero_spatial/06",
+    "pick the akita black bowl on the stove and place it on the plate",
+    17
+  ],
+  [
+    "base/libero_spatial/07",
+    "pick the akita black bowl on the stove and place it on the plate",
+    17
+  ],
+  [
+    "object/libero_spatial/07",
+    "pick the akita black bowl on the stove and place it on the plate",
+    17
+  ],
+  [
+    "position/libero_spatial/07",
+    "pick the akita black bowl on the stove and place it on the plate",
+    17
+  ],
+  [
+    "semantic/libero_spatial/07",
+    "lift bowl from stove and set on plate",
+    10
+  ],
+  [
+    "task/libero_spatial/07",
+    "pick the akita black bowl on the top of the cabinet and place it on the plate",
+    20
+  ],
+  [
+    "base/libero_spatial/08",
+    "pick the akita black bowl next to the plate and place it on the plate",
+    18
+  ],
+  [
+    "object/libero_spatial/08",
+    "pick the akita black bowl next to the plate and place it on the plate",
+    18
+  ],
+  [
+    "position/libero_spatial/08",
+    "pick the akita black bowl next to the plate and place it on the plate",
+    18
+  ],
+  [
+    "semantic/libero_spatial/08",
+    "pick the bowl beside the plate and put it on plate",
+    13
+  ],
+  [
+    "task/libero_spatial/08",
+    "pick the akita black bowl next to the ramekin and place it on the plate",
+    20
+  ],
+  [
+    "base/libero_spatial/09",
+    "pick the akita black bowl on the wooden cabinet and place it on the plate",
+    18
+  ],
+  [
+    "object/libero_spatial/09",
+    "pick the akita black bowl on the wooden cabinet and place it on the plate",
+    18
+  ],
+  [
+    "position/libero_spatial/09",
+    "pick the akita black bowl on the wooden cabinet and place it on the plate",
+    18
+  ],
+  [
+    "semantic/libero_spatial/09",
+    "lift bowl from cabinet and put on plate",
+    10
+  ],
+  [
+    "task/libero_spatial/09",
+    "pick the akita black bowl on the stove and place it on the plate",
+    17
+  ],
+  [
+    "base/libero_object/00",
+    "pick the alphabet soup and place it in the basket",
+    12
+  ],
+  [
+    "object/libero_object/00",
+    "pick the alphabet soup and place it in the basket",
+    12
+  ],
+  [
+    "position/libero_object/00",
+    "pick the alphabet soup and place it in the basket",
+    12
+  ],
+  [
+    "semantic/libero_object/00",
+    "grab alphabet soup and put it into basket",
+    10
+  ],
+  [
+    "task/libero_object/00",
+    "pick the cream cheese and place it in the basket",
+    12
+  ],
+  [
+    "base/libero_object/01",
+    "pick the cream cheese and place it in the basket",
+    12
+  ],
+  [
+    "object/libero_object/01",
+    "pick the cream cheese and place it in the basket",
+    12
+  ],
+  [
+    "position/libero_object/01",
+    "pick the cream cheese and place it in the basket",
+    12
+  ],
+  [
+    "semantic/libero_object/01",
+    "grab cream cheese and put into basket",
+    9
+  ],
+  [
+    "task/libero_object/01",
+    "pick the alphabet soup and place it in the basket",
+    12
+  ],
+  [
+    "base/libero_object/02",
+    "pick the salad dressing and place it in the basket",
+    12
+  ],
+  [
+    "object/libero_object/02",
+    "pick the salad dressing and place it in the basket",
+    12
+  ],
+  [
+    "position/libero_object/02",
+    "pick the salad dressing and place it in the basket",
+    12
+  ],
+  [
+    "semantic/libero_object/02",
+    "grab salad dressing and put into basket",
+    9
+  ],
+  [
+    "task/libero_object/02",
+    "pick the tomato sauce and place it in the basket",
+    12
+  ],
+  [
+    "base/libero_object/03",
+    "pick the bbq sauce and place it in the basket",
+    13
+  ],
+  [
+    "object/libero_object/03",
+    "pick the bbq sauce and place it in the basket",
+    13
+  ],
+  [
+    "position/libero_object/03",
+    "pick the bbq sauce and place it in the basket",
+    13
+  ],
+  [
+    "semantic/libero_object/03",
+    "pick up bbq sauce and put it into basket",
+    12
+  ],
+  [
+    "task/libero_object/03",
+    "pick the ketchup and place it in the basket",
+    13
+  ],
+  [
+    "base/libero_object/04",
+    "pick the ketchup and place it in the basket",
+    13
+  ],
+  [
+    "object/libero_object/04",
+    "pick the ketchup and place it in the basket",
+    13
+  ],
+  [
+    "position/libero_object/04",
+    "pick the ketchup and place it in the basket",
+    13
+  ],
+  [
+    "semantic/libero_object/04",
+    "lift ketchup and put it in basket",
+    11
+  ],
+  [
+    "task/libero_object/04",
+    "pick the milk and place it in the basket",
+    11
+  ],
+  [
+    "base/libero_object/05",
+    "pick the tomato sauce and place it in the basket",
+    12
+  ],
+  [
+    "object/libero_object/05",
+    "pick the tomato sauce and place it in the basket",
+    12
+  ],
+  [
+    "position/libero_object/05",
+    "pick the tomato sauce and place it in the basket",
+    12
+  ],
+  [
+    "semantic/libero_object/05",
+    "pick tomato sauce and put it in basket",
+    10
+  ],
+  [
+    "task/libero_object/05",
+    "pick the bbq sauce and place it in the basket",
+    13
+  ],
+  [
+    "base/libero_object/06",
+    "pick the butter and place it in the basket",
+    11
+  ],
+  [
+    "object/libero_object/06",
+    "pick the butter and place it in the basket",
+    11
+  ],
+  [
+    "position/libero_object/06",
+    "pick the butter and place it in the basket",
+    11
+  ],
+  [
+    "semantic/libero_object/06",
+    "grab butter and put it into basket",
+    9
+  ],
+  [
+    "task/libero_object/06",
+    "pick the orange juice and place it in the basket",
+    12
+  ],
+  [
+    "base/libero_object/07",
+    "pick the milk and place it in the basket",
+    11
+  ],
+  [
+    "object/libero_object/07",
+    "pick the milk and place it in the basket",
+    11
+  ],
+  [
+    "position/libero_object/07",
+    "pick the milk and place it in the basket",
+    11
+  ],
+  [
+    "semantic/libero_object/07",
+    "grab milk and put into basket",
+    8
+  ],
+  [
+    "task/libero_object/07",
+    "pick the butter and place it in the basket",
+    11
+  ],
+  [
+    "base/libero_object/08",
+    "pick the chocolate pudding and place it in the basket",
+    12
+  ],
+  [
+    "object/libero_object/08",
+    "pick the chocolate pudding and place it in the basket",
+    12
+  ],
+  [
+    "position/libero_object/08",
+    "pick the chocolate pudding and place it in the basket",
+    12
+  ],
+  [
+    "semantic/libero_object/08",
+    "lift chocolate pudding and put it in basket",
+    10
+  ],
+  [
+    "task/libero_object/08",
+    "pick the salad dressing and place it in the basket",
+    12
+  ],
+  [
+    "base/libero_object/09",
+    "pick the orange juice and place it in the basket",
+    12
+  ],
+  [
+    "object/libero_object/09",
+    "pick the orange juice and place it in the basket",
+    12
+  ],
+  [
+    "position/libero_object/09",
+    "pick the orange juice and place it in the basket",
+    12
+  ],
+  [
+    "semantic/libero_object/09",
+    "pick orange juice and put into basket",
+    9
+  ],
+  [
+    "task/libero_object/09",
+    "pick the chocolate pudding and place it in the basket",
+    12
+  ],
+  [
+    "base/libero_goal/00",
+    "open the middle layer of the drawer",
+    9
+  ],
+  [
+    "object/libero_goal/00",
+    "open the middle layer of the drawer",
+    9
+  ],
+  [
+    "position/libero_goal/00",
+    "open the middle layer of the drawer",
+    9
+  ],
+  [
+    "semantic/libero_goal/00",
+    "open the cabinet\u2019s middle drawer",
+    9
+  ],
+  [
+    "task/libero_goal/00",
+    "open the bottom drawer of the cabinet",
+    9
+  ],
+  [
+    "base/libero_goal/01",
+    "put the bowl on the stove",
+    8
+  ],
+  [
+    "object/libero_goal/01",
+    "put the bowl on the stove",
+    8
+  ],
+  [
+    "position/libero_goal/01",
+    "put the bowl on the stove",
+    8
+  ],
+  [
+    "semantic/libero_goal/01",
+    "place the bowl on the stove",
+    8
+  ],
+  [
+    "task/libero_goal/01",
+    "put the plate on the stove",
+    8
+  ],
+  [
+    "base/libero_goal/02",
+    "put the wine bottle on the top of the drawer",
+    12
+  ],
+  [
+    "object/libero_goal/02",
+    "put the wine bottle on the top of the drawer",
+    12
+  ],
+  [
+    "position/libero_goal/02",
+    "put the wine bottle on the top of the drawer",
+    12
+  ],
+  [
+    "semantic/libero_goal/02",
+    "place the wine bottle on top of the cabinet",
+    11
+  ],
+  [
+    "task/libero_goal/02",
+    "put the wine bottle in the bowl",
+    9
+  ],
+  [
+    "base/libero_goal/03",
+    "open the top layer of the drawer and put the bowl inside",
+    14
+  ],
+  [
+    "object/libero_goal/03",
+    "open the top layer of the drawer and put the bowl inside",
+    14
+  ],
+  [
+    "position/libero_goal/03",
+    "open the top layer of the drawer and put the bowl inside",
+    14
+  ],
+  [
+    "semantic/libero_goal/03",
+    "slide open the top drawer and place the bowl in it",
+    13
+  ],
+  [
+    "task/libero_goal/03",
+    "open the top layer of the drawer and put the cream cheese inside",
+    15
+  ],
+  [
+    "base/libero_goal/04",
+    "put the bowl on the top of the drawer",
+    11
+  ],
+  [
+    "object/libero_goal/04",
+    "put the bowl on the top of the drawer",
+    11
+  ],
+  [
+    "position/libero_goal/04",
+    "put the bowl on the top of the drawer",
+    11
+  ],
+  [
+    "semantic/libero_goal/04",
+    "place the bowl on top of the cabinet",
+    10
+  ],
+  [
+    "task/libero_goal/04",
+    "put the plate on the top of the drawer",
+    11
+  ],
+  [
+    "base/libero_goal/05",
+    "push the plate to the front of the stove",
+    11
+  ],
+  [
+    "object/libero_goal/05",
+    "push the plate to the front of the stove",
+    11
+  ],
+  [
+    "position/libero_goal/05",
+    "push the plate to the front of the stove",
+    11
+  ],
+  [
+    "semantic/libero_goal/05",
+    "move the plate to the stove\u2019s front",
+    11
+  ],
+  [
+    "task/libero_goal/05",
+    "push the cream cheese to the front of the stove",
+    12
+  ],
+  [
+    "base/libero_goal/06",
+    "put the cream cheese on the bowl",
+    9
+  ],
+  [
+    "object/libero_goal/06",
+    "put the cream cheese on the bowl",
+    9
+  ],
+  [
+    "position/libero_goal/06",
+    "put the cream cheese on the bowl",
+    9
+  ],
+  [
+    "semantic/libero_goal/06",
+    "place the cream cheese inside the bowl",
+    9
+  ],
+  [
+    "task/libero_goal/06",
+    "put the wine bottle in the bowl",
+    9
+  ],
+  [
+    "base/libero_goal/07",
+    "turn on the stove",
+    6
+  ],
+  [
+    "object/libero_goal/07",
+    "turn on the stove",
+    6
+  ],
+  [
+    "position/libero_goal/07",
+    "turn on the stove",
+    6
+  ],
+  [
+    "semantic/libero_goal/07",
+    "switch on the stove",
+    6
+  ],
+  [
+    "task/libero_goal/07",
+    "turn off the stove",
+    6
+  ],
+  [
+    "base/libero_goal/08",
+    "put the bowl on the plate",
+    8
+  ],
+  [
+    "object/libero_goal/08",
+    "put the bowl on the plate",
+    8
+  ],
+  [
+    "position/libero_goal/08",
+    "put the bowl on the plate",
+    8
+  ],
+  [
+    "semantic/libero_goal/08",
+    "place the bowl on top of the plate",
+    10
+  ],
+  [
+    "task/libero_goal/08",
+    "put the wine bottle on the plate",
+    9
+  ],
+  [
+    "base/libero_goal/09",
+    "put the wine bottle on the rack",
+    9
+  ],
+  [
+    "object/libero_goal/09",
+    "put the wine bottle on the rack",
+    9
+  ],
+  [
+    "position/libero_goal/09",
+    "put the wine bottle on the rack",
+    9
+  ],
+  [
+    "semantic/libero_goal/09",
+    "place the wine bottle on the rack",
+    9
+  ],
+  [
+    "task/libero_goal/09",
+    "put the cream cheese on the rack",
+    9
+  ],
+  [
+    "base/libero_10/00",
+    "put both the alphabet soup and the tomato sauce in the basket",
+    14
+  ],
+  [
+    "object/libero_10/00",
+    "put both the alphabet soup and the tomato sauce in the basket",
+    14
+  ],
+  [
+    "position/libero_10/00",
+    "put both the alphabet soup and the tomato sauce in the basket",
+    14
+  ],
+  [
+    "semantic/libero_10/00",
+    "place alphabet soup and tomato sauce into basket",
+    10
+  ],
+  [
+    "task/libero_10/00",
+    "put both the cream cheese and the tomato sauce in the basket",
+    14
+  ],
+  [
+    "base/libero_10/01",
+    "put both the cream cheese box and the butter in the basket",
+    14
+  ],
+  [
+    "object/libero_10/01",
+    "put both the cream cheese box and the butter in the basket",
+    14
+  ],
+  [
+    "position/libero_10/01",
+    "put both the cream cheese box and the butter in the basket",
+    14
+  ],
+  [
+    "semantic/libero_10/01",
+    "place cream cheese box and butter into basket",
+    10
+  ],
+  [
+    "task/libero_10/01",
+    "put both the alphabet soup and the butter in the basket",
+    13
+  ],
+  [
+    "base/libero_10/02",
+    "turn on the stove and put the moka pot on it",
+    14
+  ],
+  [
+    "object/libero_10/02",
+    "turn on the stove and put the moka pot on it",
+    14
+  ],
+  [
+    "position/libero_10/02",
+    "turn on the stove and put the moka pot on it",
+    14
+  ],
+  [
+    "semantic/libero_10/02",
+    "switch stove on and put moka pot on it",
+    12
+  ],
+  [
+    "task/libero_10/02",
+    "turn on the stove and put the pan on it",
+    12
+  ],
+  [
+    "base/libero_10/03",
+    "put the black bowl in the bottom drawer of the cabinet and close it",
+    16
+  ],
+  [
+    "object/libero_10/03",
+    "put the black bowl in the bottom drawer of the cabinet and close it",
+    16
+  ],
+  [
+    "position/libero_10/03",
+    "put the black bowl in the bottom drawer of the cabinet and close it",
+    16
+  ],
+  [
+    "semantic/libero_10/03",
+    "put black bowl inside bottom drawer and close it",
+    11
+  ],
+  [
+    "task/libero_10/03",
+    "put the bottle in the bottom drawer of the cabinet and close it",
+    15
+  ],
+  [
+    "base/libero_10/04",
+    "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    21
+  ],
+  [
+    "object/libero_10/04",
+    "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    21
+  ],
+  [
+    "position/libero_10/04",
+    "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    21
+  ],
+  [
+    "semantic/libero_10/04",
+    "place white mug on left plate and yellow-white mug on right plate",
+    16
+  ],
+  [
+    "task/libero_10/04",
+    "put the yellow and white mug on the left plate and put the white mug on the right plate",
+    21
+  ],
+  [
+    "base/libero_10/05",
+    "pick up the book and place it in the back compartment of the caddy",
+    17
+  ],
+  [
+    "object/libero_10/05",
+    "pick up the book and place it in the back compartment of the caddy",
+    17
+  ],
+  [
+    "position/libero_10/05",
+    "pick up the book and place it in the back compartment of the caddy",
+    17
+  ],
+  [
+    "semantic/libero_10/05",
+    "pick up the book and place in back compartment",
+    11
+  ],
+  [
+    "task/libero_10/05",
+    "pick up the cup and place it in the back compartment of the caddy",
+    17
+  ],
+  [
+    "base/libero_10/06",
+    "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    20
+  ],
+  [
+    "object/libero_10/06",
+    "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    20
+  ],
+  [
+    "position/libero_10/06",
+    "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    20
+  ],
+  [
+    "semantic/libero_10/06",
+    "place white mug on plate and chocolate pudding to right",
+    12
+  ],
+  [
+    "task/libero_10/06",
+    "put the red mug on the plate and put the chocolate pudding to the right of the plate",
+    20
+  ],
+  [
+    "base/libero_10/07",
+    "put both the alphabet soup and the cream cheese box in the basket",
+    15
+  ],
+  [
+    "object/libero_10/07",
+    "put both the alphabet soup and the cream cheese box in the basket",
+    15
+  ],
+  [
+    "position/libero_10/07",
+    "put both the alphabet soup and the cream cheese box in the basket",
+    15
+  ],
+  [
+    "semantic/libero_10/07",
+    "put alphabet soup and cream cheese box in basket",
+    11
+  ],
+  [
+    "task/libero_10/07",
+    "put both the ketchup and the cream cheese box in the basket",
+    16
+  ],
+  [
+    "base/libero_10/08",
+    "put both moka pots on the stove",
+    10
+  ],
+  [
+    "object/libero_10/08",
+    "put both moka pots on the stove",
+    10
+  ],
+  [
+    "position/libero_10/08",
+    "put both moka pots on the stove",
+    10
+  ],
+  [
+    "semantic/libero_10/08",
+    "place both moka pots on stove",
+    9
+  ],
+  [
+    "task/libero_10/08",
+    "put the left moka pot on the stove",
+    11
+  ],
+  [
+    "base/libero_10/09",
+    "put the yellow and white mug in the microwave and close it",
+    14
+  ],
+  [
+    "object/libero_10/09",
+    "put the yellow and white mug in the microwave and close it",
+    14
+  ],
+  [
+    "position/libero_10/09",
+    "put the yellow and white mug in the microwave and close it",
+    14
+  ],
+  [
+    "semantic/libero_10/09",
+    "place yellow and white mug in microwave and close door",
+    12
+  ],
+  [
+    "task/libero_10/09",
+    "put the white mug in the microwave and close it",
+    12
+  ]
+]
