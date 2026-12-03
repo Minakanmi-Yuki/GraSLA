@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraSLA: A Lightweight Spatial-Language-Action Model with Grasp Hypotheses as Geometric Priors</title><meta name="description" content="GraSLA is a lightweight spatial-language-action model with 6-DoF grasp hypotheses as geometric priors for closed-loop robotic manipulation.">
+  <meta name="theme-color" content="#FAF9F6"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C12F32'/%3E%3Cpath d='M16 4v7M7 11h18M7 11v9l6 5m12-14v9l-6 5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap nav-inner"><a class="wordmark" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v6m-7 0h14M5 8v6l4 4m10-10v6l-4 4M8 8v6m8-6v6"/></svg>GraSLA</a><nav aria-label="Section navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#rollouts">Rollouts</a><a href="#citation">BibTeX</a></nav></div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="paper-title">
+    <div class="hero-text">
+      <h1 id="paper-title"><span>GraSLA:</span> A Lightweight Spatial‑Language‑Action Model<br class="hero-br"> with Grasp Hypotheses as Geometric Priors</h1>
+      <p class="authors"><span>Jibao Yuan<sup>1,*</sup></span>, <span>Zixiang Zhao<sup>1,*</sup></span>, <span>Wensong Xu<sup>1,*</sup></span>, <span>Siqi Lu<sup>1,*</sup></span>, <span>Yinzhen Lv<sup>2</sup></span>, <span>Qingling Zhong<sup>1</sup></span>, <span>Shun Li<sup>1</sup></span>, <span>Xiaolong Su<sup>1</sup></span>, <span>Shengqiang Li<sup>1</sup></span>, <span>Chao Xu<sup>1</sup></span>, <span>Shaofei Chen<sup>1,†</sup></span></p>
+      <div class="affiliations"><p><sup>1</sup> College of Intelligence Science and Technology, National University of Defense Technology</p>
+      <p><sup>2</sup> Faculty of Engineering and Information Technology, The University of Melbourne, Melbourne, Australia</p>
+      <p class="author-notes"><sup>*</sup> Equal contribution <span>·</span> <sup>†</sup> Corresponding author</p></div>
+      <div class="actions">
+        <a class="action" href="https://arxiv.org/abs/2611.15659"><svg class="brand-arxiv" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</a>
+        <a class="action action-code" href="https://github.com/Minakanmi-Yuki/GraSLA"><svg class="brand-github" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a>
+        <a class="action action-hf" href="https://huggingface.co/jibaoyuan/GraSLA"><img src="assets/hf-logo.svg" width="17" height="16" alt="">Model</a>
+        <a class="action action-hf" href="https://huggingface.co/datasets/jibaoyuan/GraSLA-LIBERO"><img src="assets/hf-logo.svg" width="17" height="16" alt="">Dataset</a>
+        <a class="action" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 0 1 5-6M14 10a6 6 0 0 1 5-6"/><rect x="4" y="10" width="6" height="8" rx="1.6"/><rect x="14" y="10" width="6" height="8" rx="1.6"/></svg>BibTeX</a>
+      </div>
+    </div>
+    <dl class="stats"><div><dt>LIBERO Success Rate</dt><dd>99.30%</dd></div><div><dt>LIBERO+ / LIBERO-Pro</dt><dd>73.7% / 53.33%</dd></div><div><dt>Model Parameters</dt><dd>0.29B</dd></div><div><dt>Latency · 3.1 GiB VRAM</dt><dd>39.5 ms</dd></div></dl>
+  </section>
+  <section id="overview">
+    <div class="section-head"><p class="eyebrow">01 · Overview</p><h2>Abstract</h2></div>
+    <div class="abstract-card">
+      <p>This paper focuses on improving the precision and adaptability of language-conditioned manipulation policies learned through imitation learning. Recently, action-based methods have become mainstream for closed-loop control, yet implicit behavior learning from demonstrations limits their generalization beyond training conditions.</p>
+      <p>To address this, explicit geometric priors offer direct guidance for action prediction. In particular, 6-DoF grasp detection generates diverse grasp hypotheses with explicit approach directions for the gripper. Yet raw hypotheses span multiple regions and lack task semantics, requiring joint reasoning with the scene and instruction. To this end, we propose <strong>GraSLA</strong>, a lightweight spatial-language-action model with grasp hypotheses as explicit geometric priors. Specifically, it encodes multi-view point clouds, the instruction, and grasp hypotheses, binds task-relevant ones to scene context and task semantics via bidirectional cross-attention, and decodes continuous action chunks.</p>
+      <p>Experiments show that, with 0.29B parameters, 39.5 ms latency, and no robot-data pretraining, GraSLA outperforms existing baselines, achieving <strong>99.30%</strong> on LIBERO, <strong>73.7%</strong> on LIBERO+, and <strong>53.33%</strong> on LIBERO-Pro.</p>
+    </div>
+    <figure class="paper-figure">
+      <button class="figure-open" type="button" aria-haspopup="dialog" aria-label="Enlarge Manipulation paradigms and behavior under position perturbations">
+        <img src="assets/teaser.png" width="1772" height="1913" alt="Manipulation paradigms and behavior under position perturbations" fetchpriority="high">
+        <span class="enlarge-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8"/></svg></span>
+      </button>
+      <figcaption>Manipulation paradigms and closed-loop behavior under position perturbations.</figcaption>
+    </figure>
+  </section>
+  <section id="method">
+    <div class="section-head"><p class="eyebrow">02 · Architecture</p><h2>Method</h2></div>
+    <figure class="paper-figure">
+      <button class="figure-open" type="button" aria-haspopup="dialog" aria-label="Enlarge GraSLA architecture">
+        <img src="assets/architecture.png" width="2599" height="1172" alt="GraSLA architecture" loading="lazy">
+        <span class="enlarge-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8"/></svg></span>
+      </button>
+      <figcaption>Multi-view point clouds, the language instruction, and 6-DoF grasp hypotheses are encoded into three token streams, fused via stacked SLG blocks, and decoded with the robot state into an action chunk.</figcaption>
+    </figure>
+  </section>
+  <section id="results" class="results-section" aria-labelledby="results-heading">
+    <div class="section-head"><p class="eyebrow">03 · Evaluation</p><h2 id="results-heading">Main Results</h2></div>
+<div class="score-comparison">
+  <header>
+    <h3>Benchmark comparison</h3>
+    <select id="bench-view" aria-label="Benchmark">
+      <option value="libero">LIBERO</option>
+      <option value="plus">LIBERO+</option>
+      <option value="pro">LIBERO-Pro</option>
+    </select>
+  </header>
+  <div class="score-legend" role="group" aria-label="Model legend"></div>
+  <div class="score-plots"></div>
+</div>
+<div id="efficiency" class="bench-plot">
+<div class="bench-chart-head">
+<h3>Efficiency and performance</h3>
+<div class="bench-axes">
+<label>Success rate <select id="score-axis">
+<option value="libero">LIBERO Avg.</option><option value="plus">LIBERO+ Overall</option><option value="pro">LIBERO-Pro Avg.</option>
+</select></label>
+<div aria-label="Horizontal axis" class="bench-switch" role="group">
+<button aria-pressed="true" data-metric="params" type="button">Parameters (B)</button>
+<button aria-pressed="false" data-metric="latency" type="button">Latency (ms)</button>
+<button aria-pressed="false" data-metric="vram" type="button">VRAM (GiB)</button>
+</div>
+</div>
+</div>
+<div class="score-legend scatter-legend" role="group" aria-label="Efficiency model legend"></div>
+<p class="bench-y-label">LIBERO Avg. Success Rate (%)</p>
+<div class="bench-plot-area">
+<svg aria-label="LIBERO success rate versus model efficiency" class="bench-svg" role="group"></svg>
+<div class="plot-tip" hidden="">
+<div class="plot-tip-head"><strong></strong><button aria-label="Next nearby method" hidden="" type="button"></button></div>
+<dl></dl>
+</div>
+</div>
+<p class="bench-x-label">Parameters (B)</p>
+</div>
+  </section>
+<section id="ablations" aria-labelledby="ablations-title">
+  <div class="section-head"><p class="eyebrow">04 · Analysis</p><h2 id="ablations-title">Ablation Studies</h2></div>
+  <div class="ab-panel">
+    <div class="ab-controls">
+      <div class="ab-studies" role="group" aria-label="Ablation study">
+        <button type="button" aria-pressed="true">Input &amp; grasp</button>
+        <button type="button" aria-pressed="false">SLG fusion</button>
+        <button type="button" aria-pressed="false">Backbones</button>
+        <button type="button" aria-pressed="false">Depth &amp; horizon</button>
+      </div>
+      <select id="ab-view" aria-label="Ablation benchmark">
+        <option>Overall success</option>
+        <option>LIBERO</option>
+        <option>LIBERO+</option>
+        <option>LIBERO-Pro</option>
+      </select>
+    </div>
+    <div id="ab-figures"></div>
+  </div>
+</section>
+<section id="rollouts"><div class="section-head"><p class="eyebrow">05 · Closed-Loop Execution</p><h2>Qualitative Rollouts</h2></div><div aria-label="Rollout benchmarks" class="clip-filters" role="group"><button aria-pressed="true" data-group="-1" type="button">All</button><button aria-pressed="false" data-group="0" type="button">LIBERO</button><button aria-pressed="false" data-group="1" type="button">LIBERO+</button><button aria-pressed="false" data-group="2" type="button">LIBERO-Pro</button></div><div class="video-grid"><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/spatial-1.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/spatial-1.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/spatial-1.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Spatial</span></span>
+<span class="clip-instruction">“pick up the black bowl between the plate and the ramekin and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/spatial-2.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/spatial-2.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/spatial-2.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Spatial</span></span>
+<span class="clip-instruction">“pick up the black bowl on the wooden cabinet and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/object-1.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/object-1.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/object-1.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Object</span></span>
+<span class="clip-instruction">“pick up the alphabet soup and place it in the basket”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/object-2.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/object-2.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/object-2.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Object</span></span>
+<span class="clip-instruction">“pick up the orange juice and place it in the basket”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/goal-1.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/goal-1.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/goal-1.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Goal</span></span>
+<span class="clip-instruction">“open the top drawer and put the bowl inside”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/goal-2.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/goal-2.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/goal-2.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Goal</span></span>
+<span class="clip-instruction">“put the wine bottle on the rack”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/10-1.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/10-1.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/10-1.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Long-Horizon</span></span>
+<span class="clip-instruction">“turn on the stove and put the moka pot on it”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/10-2.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/10-2.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/10-2.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Long-Horizon</span></span>
+<span class="clip-instruction">“put the yellow and white mug in the microwave and close it”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-camera.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-camera.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-camera.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Camera</span></span>
+<span class="clip-instruction">“pick up the black bowl between the plate and the ramekin and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-robot.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-robot.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-robot.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Robot</span></span>
+<span class="clip-instruction">“pick up the alphabet soup and place it in the basket”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-language.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-language.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-language.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Language</span></span>
+<span class="clip-instruction">“could we place the wine bottle in the rack”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-light.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-light.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-light.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Light</span></span>
+<span class="clip-instruction">“put the bowl on top of the cabinet”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-background.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-background.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-background.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Background</span></span>
+<span class="clip-instruction">“turn on the stove”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-noise.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-noise.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-noise.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Noise</span></span>
+<span class="clip-instruction">“pick up the black bowl next to the plate and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-1" data-benchmark-group="1" data-file="assets/videos/plus-layout.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/plus-layout.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/plus-layout.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO+ · Layout</span></span>
+<span class="clip-instruction">“pick up the black bowl on the wooden cabinet and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-2" data-benchmark-group="2" data-file="assets/videos/pro-object.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/pro-object.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/pro-object.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO-Pro · Object</span></span>
+<span class="clip-instruction">“put the white mug on the plate and put the chocolate pudding to the right of the plate”</span></button><button aria-haspopup="dialog" class="video-card group-2" data-benchmark-group="2" data-file="assets/videos/pro-position.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/pro-position.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/pro-position.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO-Pro · Position</span></span>
+<span class="clip-instruction">“pick the akita black bowl from table center and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-2" data-benchmark-group="2" data-file="assets/videos/pro-semantic.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/pro-semantic.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/pro-semantic.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO-Pro · Semantic</span></span>
+<span class="clip-instruction">“open the cabinet’s middle drawer”</span></button><button aria-haspopup="dialog" class="video-card group-2" data-benchmark-group="2" data-file="assets/videos/pro-task.mp4" type="button">
+<span class="clip-screen" style="background-image:url(assets/videos/pro-task.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/pro-task.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO-Pro · Task</span></span>
+<span class="clip-instruction">“put the left moka pot on the stove”</span></button></div></section>
+  <section id="citation"><div class="citation-top"><div><p class="eyebrow">06 · Citation</p><h2>BibTeX</h2></div><button type="button" id="copy-citation"><span class="copy-icons" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><span aria-live="polite">Copy BibTeX</span></button></div>
+    <pre><code>@article{yuan2026grasla,
+  title   = {{GraSLA}: A Lightweight Spatial-Language-Action Model with Grasp Hypotheses as Geometric Priors},
+  author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Lu, Siqi and Lv, Yinzhen
+             and Zhong, Qingling and Li, Shun and Su, Xiaolong and Li, Shengqiang
+             and Xu, Chao and Chen, Shaofei},
+  journal = {arXiv preprint arXiv:2611.15659},
+  year    = {2026}
+}</code></pre></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="wordmark" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v6m-7 0h14M5 8v6l4 4m10-10v6l-4 4M8 8v6m8-6v6"/></svg>GraSLA</a><nav aria-label="Resources">
+    <a href="https://arxiv.org/abs/2611.15659"><svg class="brand-arxiv" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>Paper</a>
+    <a href="https://github.com/Minakanmi-Yuki/GraSLA"><svg class="brand-github" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a>
+    <a href="https://huggingface.co/jibaoyuan/GraSLA"><img src="assets/hf-logo.svg" width="17" height="16" alt="">Model</a>
+    <a href="https://huggingface.co/datasets/jibaoyuan/GraSLA-LIBERO"><img src="assets/hf-logo.svg" width="17" height="16" alt="">Dataset</a>
+    <a href="#top">↑ Top</a>
+  </nav></div></footer>
+<dialog id="lightbox" aria-label="Figure viewer"><div class="lightbar"><span id="light-title"></span><div class="light-controls"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button><button type="button" id="close-view" aria-label="Close figure">×</button></div></div><div class="light-stage"><img id="light-image" alt=""></div></dialog>
+<dialog aria-labelledby="video-title" id="video-viewer"><div class="video-popover">
+<header><div><p id="video-group"></p><h2 id="video-title"></h2></div><button aria-label="Close video" id="video-close" type="button">×</button></header>
+<video controls="" height="512" loop="" muted="" playsinline="" preload="none" width="512"></video>
+<label class="playback-speed">Playback speed <select aria-label="Playback speed"><option value=".5">0.5×</option><option selected="" value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+</div></dialog>
+</body>
+</html>
