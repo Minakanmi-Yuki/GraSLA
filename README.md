@@ -68,7 +68,7 @@ GraSLA is licensed under [Apache-2.0](LICENSE). Bundled GSNet code remains subje
   title   = {{GraSLA}: A Lightweight Spatial-Language-Action Model with Grasp Hypotheses as Geometric Priors},
   author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Lu, Siqi and Lv, Yinzhen
              and Zhong, Qingling and Li, Shun and Su, Xiaolong and Li, Shengqiang
-             and Xu, Chao and Chen, Shaofei},
+             and Xu, Chao and Chen, Longwen and Chen, Shaofei},
   journal = {arXiv preprint arXiv:2611.15659},
   year    = {2026}
 }
