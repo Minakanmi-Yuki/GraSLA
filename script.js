@@ -540,7 +540,9 @@ function modelLegend(node, highlight) {
 })();
 
 (() => {
-  const cards = [...document.querySelectorAll('.video-card')];
+  const simCards = [...document.querySelectorAll('.video-card')];
+  const realCards = [...document.querySelectorAll('.rw-video-card')];
+  const allCards = [...simCards, ...realCards];
   const visible = new Set();
   const viewer = document.querySelector('#video-viewer');
   const player = viewer.querySelector('video');
@@ -562,7 +564,7 @@ function modelLegend(node, highlight) {
       playCard(entry.target);
     }
   });
-  for (const card of cards) {
+  for (const card of allCards) {
     const clip = card.querySelector('video');
     clip.addEventListener('playing', () => {
       const reveal = () => { if (!clip.paused) clip.classList.add('playing'); };
@@ -578,13 +580,13 @@ function modelLegend(node, highlight) {
   });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cancelEntrance = card => card.getAnimations().find(animation => animation.id === 'rollout-enter')?.cancel();
-  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) cards.forEach(cancelEntrance); });
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) simCards.forEach(cancelEntrance); });
   const filters = [...document.querySelectorAll('.clip-filters button')];
   for (const button of filters) {
     button.addEventListener('click', () => {
       filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       let order = 0;
-      for (const card of cards) {
+      for (const card of simCards) {
         cancelEntrance(card);
         card.hidden = button.dataset.group !== '-1' && button.dataset.group !== card.dataset.benchmarkGroup;
         if (!card.hidden && !reducedMotion.matches) {
@@ -595,12 +597,18 @@ function modelLegend(node, highlight) {
       }
     });
   }
-  for (const card of cards) {
+  for (const card of allCards) {
     card.addEventListener('click', () => {
       activeCard = card;
       const clip = card.querySelector('video');
-      viewer.querySelector('#video-group').textContent = card.querySelector('.clip-label').textContent;
-      viewer.querySelector('#video-title').textContent = card.querySelector('.clip-instruction').textContent;
+      const isReal = card.classList.contains('rw-video-card');
+      viewer.classList.toggle('is-wide', isReal);
+      viewer.querySelector('#video-group').textContent = isReal
+        ? card.dataset.group
+        : card.querySelector('.clip-label').textContent;
+      viewer.querySelector('#video-title').textContent = isReal
+        ? card.querySelector('.rw-card-desc').textContent
+        : card.querySelector('.clip-instruction').textContent;
       player.poster = clip.poster;
       player.src = card.dataset.file;
       player.currentTime = clip.currentTime;
@@ -618,6 +626,7 @@ function modelLegend(node, highlight) {
     player.pause();
     player.removeAttribute('src');
     player.load();
+    viewer.classList.remove('is-wide');
     activeCard?.focus({preventScroll:true});
     visible.forEach(playCard);
   });
@@ -653,7 +662,7 @@ function modelLegend(node, highlight) {
   updateHeader();
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const panels = document.querySelectorAll('#overview .abstract-card, #overview .paper-figure, #method .paper-figure, .score-comparison, #efficiency, .ab-panel, #rollouts .video-grid, #citation pre');
+  const panels = document.querySelectorAll('#overview .abstract-card, #overview .paper-figure, #method .paper-figure, .score-comparison, #efficiency, .ab-panel, #real-world .rw-platform-figure, #real-world .rw-setup-card, #real-world .rw-video-grid, #real-world .rw-results-card, #rollouts .video-grid, #citation pre');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.intersectionRatio >= .12) reveal(entry.target);

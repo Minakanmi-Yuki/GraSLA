@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
 </head>
 <body id="top">
-<header class="site-header"><div class="wrap nav-inner"><a class="wordmark" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v6m-7 0h14M5 8v6l4 4m10-10v6l-4 4M8 8v6m8-6v6"/></svg>GraSLA</a><nav aria-label="Section navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#rollouts">Rollouts</a><a href="#citation">BibTeX</a></nav></div></header>
+<header class="site-header"><div class="wrap nav-inner"><a class="wordmark" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v6m-7 0h14M5 8v6l4 4m10-10v6l-4 4M8 8v6m8-6v6"/></svg>GraSLA</a><nav aria-label="Section navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#real-world">Real-World</a><a href="#rollouts">Rollouts</a><a href="#citation">BibTeX</a></nav></div></header>
 <main class="wrap">
   <section class="hero" aria-labelledby="paper-title">
     <div class="hero-text">
@@ -24,14 +24,14 @@
         <a class="action" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 0 1 5-6M14 10a6 6 0 0 1 5-6"/><rect x="4" y="10" width="6" height="8" rx="1.6"/><rect x="14" y="10" width="6" height="8" rx="1.6"/></svg>BibTeX</a>
       </div>
     </div>
-    <dl class="stats"><div><dt>LIBERO Success Rate</dt><dd>99.30%</dd></div><div><dt>LIBERO+ / LIBERO-Pro</dt><dd>73.7% / 53.33%</dd></div><div><dt>Model Parameters</dt><dd>0.29B</dd></div><div><dt>Latency · 3.1 GiB VRAM</dt><dd>39.5 ms</dd></div></dl>
+    <dl class="stats"><div><dt>LIBERO Success Rate</dt><dd>99.3%</dd></div><div><dt>LIBERO+ / LIBERO-Pro</dt><dd>73.7% / 53.33%</dd></div><div><dt>Real-World (4 Tasks)</dt><dd>74.5%</dd></div><div><dt>Model Parameters</dt><dd>0.29B</dd></div><div><dt>Latency · 3.1 GiB VRAM</dt><dd>39.5 ms</dd></div></dl>
   </section>
   <section id="overview">
     <div class="section-head"><p class="eyebrow">01 · Overview</p><h2>Abstract</h2></div>
     <div class="abstract-card">
       <p>This paper focuses on improving the precision and adaptability of language-conditioned manipulation policies learned through imitation learning. Recently, action-based methods have become mainstream for closed-loop control, yet implicit behavior learning from demonstrations limits their generalization beyond training conditions.</p>
       <p>To address this, explicit geometric priors offer direct guidance for action prediction. In particular, 6-DoF grasp detection generates diverse grasp hypotheses with explicit approach directions for the gripper. Yet raw hypotheses span multiple regions and lack task semantics, requiring joint reasoning with the scene and instruction. To this end, we propose <strong>GraSLA</strong>, a lightweight spatial-language-action model with grasp hypotheses as explicit geometric priors. Specifically, it encodes multi-view point clouds, the instruction, and grasp hypotheses, binds task-relevant ones to scene context and task semantics via bidirectional cross-attention, and decodes continuous action chunks.</p>
-      <p>Experiments show that, with 0.29B parameters, 39.5 ms latency, and no robot-data pretraining, GraSLA outperforms existing baselines, achieving <strong>99.30%</strong> on LIBERO, <strong>73.7%</strong> on LIBERO+, and <strong>53.33%</strong> on LIBERO-Pro.</p>
+      <p>Experiments show that, with 0.29B parameters, 39.5 ms latency, and no robot-data pretraining, GraSLA outperforms existing baselines, achieving <strong>99.3%</strong> on LIBERO, <strong>73.7%</strong> on LIBERO+, <strong>53.33%</strong> on LIBERO-Pro, and <strong>74.5%</strong> on real-world tasks.</p>
     </div>
     <figure class="paper-figure">
       <button class="figure-open" type="button" aria-haspopup="dialog" aria-label="Enlarge Manipulation paradigms and behavior under position perturbations">
@@ -111,7 +111,192 @@
     <div id="ab-figures"></div>
   </div>
 </section>
-<section id="rollouts"><div class="section-head"><p class="eyebrow">05 · Closed-Loop Execution</p><h2>Qualitative Rollouts</h2></div><div aria-label="Rollout benchmarks" class="clip-filters" role="group"><button aria-pressed="true" data-group="-1" type="button">All</button><button aria-pressed="false" data-group="0" type="button">LIBERO</button><button aria-pressed="false" data-group="1" type="button">LIBERO+</button><button aria-pressed="false" data-group="2" type="button">LIBERO-Pro</button></div><div class="video-grid"><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/spatial-1.mp4" type="button">
+<section id="real-world" aria-labelledby="real-world-heading">
+  <div class="section-head"><p class="eyebrow">05 · Physical Manipulation</p><h2 id="real-world-heading">Real-World Evaluation</h2></div>
+
+  <div class="rw-overview">
+    <figure class="paper-figure rw-platform-figure">
+      <button class="figure-open" type="button" aria-haspopup="dialog" aria-label="Enlarge Real-world dual-view Franka Research 3 platform setup">
+        <img src="assets/real-world-platform.jpg" width="1200" height="1017" alt="Real-world dual-view Franka Research 3 platform setup with third-person and wrist-view RealSense D435 cameras and task objects" loading="lazy">
+        <span class="enlarge-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8"/></svg></span>
+      </button>
+      <figcaption>Dual-view Franka Research 3 workspace with third-person and wrist-mounted RealSense D435 cameras and all four physical task object sets.</figcaption>
+    </figure>
+
+    <div class="rw-setup-card">
+      <div class="rw-setup-head">
+        <h3>Platform &amp; Tasks</h3>
+        <div class="rw-spec-chips" aria-label="Hardware and evaluation protocol">
+          <span>Franka Research 3</span>
+          <span>2× RealSense D435</span>
+          <span>50 trials / task</span>
+        </div>
+      </div>
+      <p class="rw-setup-lead">Physical experiments are conducted on a <strong>Franka Research 3</strong> robot equipped with third-person and wrist-view <strong>RealSense D435</strong> cameras. We evaluate GraSLA against <strong>π<sub>0.5</sub></strong> across four manipulation tasks over <strong>50 trials per task</strong> (200 trials total) under identical demonstrations and evaluation settings.</p>
+      <ol class="rw-task-list">
+        <li>
+          <strong>Drawer Storage</strong>
+          <span>Pull open a cabinet drawer, place an object inside, and push the drawer closed.</span>
+        </li>
+        <li>
+          <strong>Cylinder Insertion</strong>
+          <span>Pick up an upright cylinder and insert it into a hole on a wooden base.</span>
+        </li>
+        <li>
+          <strong>Eraser Placement</strong>
+          <span>Pick up an eraser from the table and place it into a container.</span>
+        </li>
+        <li>
+          <strong>Red Object Collection</strong>
+          <span>Pick red objects from multi-colored items and place them onto a plate.</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="rw-demos">
+    <div class="rw-subhead">
+      <h3>Real-world rollouts</h3>
+    </div>
+    <div class="rw-video-grid">
+      <button aria-haspopup="dialog" class="rw-video-card" data-file="assets/videos/real-drawer.mp4" data-group="Real-World · Drawer Storage · 3×" type="button">
+        <span class="rw-clip-screen" style="background-image:url(assets/videos/real-drawer.jpg)">
+          <video aria-hidden="true" width="840" height="600" loop="" muted="" playsinline="" poster="assets/videos/real-drawer.jpg" preload="none"></video>
+          <span class="clip-label">76.0% (38/50)</span>
+          <span class="rw-speed-badge">3×</span>
+        </span>
+        <span class="rw-card-body">
+          <span class="rw-card-title">Drawer Storage</span>
+          <span class="rw-card-desc">Pull open a cabinet drawer, place an object inside, and push the drawer closed.</span>
+        </span>
+      </button>
+
+      <button aria-haspopup="dialog" class="rw-video-card" data-file="assets/videos/real-cylinder.mp4" data-group="Real-World · Cylinder Insertion · 2.5×" type="button">
+        <span class="rw-clip-screen" style="background-image:url(assets/videos/real-cylinder.jpg)">
+          <video aria-hidden="true" width="840" height="600" loop="" muted="" playsinline="" poster="assets/videos/real-cylinder.jpg" preload="none"></video>
+          <span class="clip-label">60.0% (30/50)</span>
+          <span class="rw-speed-badge">2.5×</span>
+        </span>
+        <span class="rw-card-body">
+          <span class="rw-card-title">Cylinder Insertion</span>
+          <span class="rw-card-desc">Pick up an upright cylinder and insert it into a hole on a wooden base.</span>
+        </span>
+      </button>
+
+      <button aria-haspopup="dialog" class="rw-video-card" data-file="assets/videos/real-eraser.mp4" data-group="Real-World · Eraser Placement · 2.5×" type="button">
+        <span class="rw-clip-screen" style="background-image:url(assets/videos/real-eraser.jpg)">
+          <video aria-hidden="true" width="840" height="600" loop="" muted="" playsinline="" poster="assets/videos/real-eraser.jpg" preload="none"></video>
+          <span class="clip-label">92.0% (46/50)</span>
+          <span class="rw-speed-badge">2.5×</span>
+        </span>
+        <span class="rw-card-body">
+          <span class="rw-card-title">Eraser Placement</span>
+          <span class="rw-card-desc">Pick up an eraser from the table and place it into a container.</span>
+        </span>
+      </button>
+
+      <button aria-haspopup="dialog" class="rw-video-card" data-file="assets/videos/real-red.mp4" data-group="Real-World · Red Object Collection · 3×" type="button">
+        <span class="rw-clip-screen" style="background-image:url(assets/videos/real-red.jpg)">
+          <video aria-hidden="true" width="840" height="600" loop="" muted="" playsinline="" poster="assets/videos/real-red.jpg" preload="none"></video>
+          <span class="clip-label">70.0% (35/50)</span>
+          <span class="rw-speed-badge">3×</span>
+        </span>
+        <span class="rw-card-body">
+          <span class="rw-card-title">Red Object Collection</span>
+          <span class="rw-card-desc">Pick red objects from multi-colored items and place them onto a plate.</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="rw-results-card">
+    <div class="rw-results-head">
+      <div>
+        <h3>Quantitative comparison</h3>
+        <p class="rw-results-sub">Success rates over 50 trials per task (200 trials total) and average closed-loop inference latency.</p>
+      </div>
+      <div class="rw-legend" aria-label="Compared models">
+        <span class="rw-legend-item" style="--series:#c12f32"><span>GraSLA (ours)</span></span>
+        <span class="rw-legend-item" style="--series:#24b287"><span>π<sub>0.5</sub></span></span>
+      </div>
+    </div>
+
+    <div class="rw-metrics-grid">
+      <div class="rw-bars-panel">
+        <div class="rw-metric-block">
+          <div class="rw-metric-head"><span>Drawer Storage</span><span class="rw-delta">+16.0 pp</span></div>
+          <div class="rw-bar-row is-ours" style="--row:0;--series:#c12f32;--score:76%"><span class="rw-model-tag">GraSLA</span><i></i><span class="rw-val">76.0% <em>(38/50)</em></span></div>
+          <div class="rw-bar-row" style="--row:1;--series:#24b287;--score:60%"><span class="rw-model-tag">π<sub>0.5</sub></span><i></i><span class="rw-val">60.0% <em>(30/50)</em></span></div>
+        </div>
+        <div class="rw-metric-block">
+          <div class="rw-metric-head"><span>Cylinder Insertion</span><span class="rw-delta">+8.0 pp</span></div>
+          <div class="rw-bar-row is-ours" style="--row:2;--series:#c12f32;--score:60%"><span class="rw-model-tag">GraSLA</span><i></i><span class="rw-val">60.0% <em>(30/50)</em></span></div>
+          <div class="rw-bar-row" style="--row:3;--series:#24b287;--score:52%"><span class="rw-model-tag">π<sub>0.5</sub></span><i></i><span class="rw-val">52.0% <em>(26/50)</em></span></div>
+        </div>
+        <div class="rw-metric-block">
+          <div class="rw-metric-head"><span>Eraser Placement</span><span class="rw-delta">+8.0 pp</span></div>
+          <div class="rw-bar-row is-ours" style="--row:4;--series:#c12f32;--score:92%"><span class="rw-model-tag">GraSLA</span><i></i><span class="rw-val">92.0% <em>(46/50)</em></span></div>
+          <div class="rw-bar-row" style="--row:5;--series:#24b287;--score:84%"><span class="rw-model-tag">π<sub>0.5</sub></span><i></i><span class="rw-val">84.0% <em>(42/50)</em></span></div>
+        </div>
+        <div class="rw-metric-block">
+          <div class="rw-metric-head"><span>Red Object Collection</span><span class="rw-delta">+6.0 pp</span></div>
+          <div class="rw-bar-row is-ours" style="--row:6;--series:#c12f32;--score:70%"><span class="rw-model-tag">GraSLA</span><i></i><span class="rw-val">70.0% <em>(35/50)</em></span></div>
+          <div class="rw-bar-row" style="--row:7;--series:#24b287;--score:64%"><span class="rw-model-tag">π<sub>0.5</sub></span><i></i><span class="rw-val">64.0% <em>(32/50)</em></span></div>
+        </div>
+      </div>
+
+      <div class="rw-summary-col">
+        <div class="rw-highlight-box is-avg">
+          <div class="rw-metric-head"><span>Average Success Rate (↑)</span><span class="rw-delta">+9.5 pp</span></div>
+          <div class="rw-bar-row is-ours" style="--row:8;--series:#c12f32;--score:74.5%"><span class="rw-model-tag">GraSLA</span><i></i><span class="rw-val">74.5% <em>(149/200)</em></span></div>
+          <div class="rw-bar-row" style="--row:9;--series:#24b287;--score:65%"><span class="rw-model-tag">π<sub>0.5</sub></span><i></i><span class="rw-val">65.0% <em>(130/200)</em></span></div>
+        </div>
+        <div class="rw-highlight-box is-lat">
+          <div class="rw-metric-head"><span>Avg. Inference Latency (↓)</span><span class="rw-delta">1.69× faster</span></div>
+          <div class="rw-bar-row is-ours" style="--row:10;--series:#c12f32;--score:59.28%"><span class="rw-model-tag">GraSLA</span><i></i><span class="rw-val">64.19 ms</span></div>
+          <div class="rw-bar-row" style="--row:11;--series:#24b287;--score:100%"><span class="rw-model-tag">π<sub>0.5</sub></span><i></i><span class="rw-val">108.28 ms</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rw-table-wrap">
+      <table class="rw-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Latency (ms) ↓</th>
+            <th scope="col">Drawer Storage</th>
+            <th scope="col">Cylinder Insertion</th>
+            <th scope="col">Eraser Placement</th>
+            <th scope="col">Red Object Collection</th>
+            <th scope="col">Average (Total)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>π<sub>0.5</sub></td>
+            <td>108.28</td>
+            <td>60.0% <span>(30/50)</span></td>
+            <td>52.0% <span>(26/50)</span></td>
+            <td>84.0% <span>(42/50)</span></td>
+            <td>64.0% <span>(32/50)</span></td>
+            <td>65.0% <span>(130/200)</span></td>
+          </tr>
+          <tr class="is-ours">
+            <td><strong>GraSLA (ours)</strong></td>
+            <td><strong>64.19</strong></td>
+            <td><strong>76.0%</strong> <span>(38/50)</span></td>
+            <td><strong>60.0%</strong> <span>(30/50)</span></td>
+            <td><strong>92.0%</strong> <span>(46/50)</span></td>
+            <td><strong>70.0%</strong> <span>(35/50)</span></td>
+            <td><strong>74.5%</strong> <span>(149/200)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section id="rollouts"><div class="section-head"><p class="eyebrow">06 · Closed-Loop Execution</p><h2>Qualitative Rollouts</h2></div><div aria-label="Rollout benchmarks" class="clip-filters" role="group"><button aria-pressed="true" data-group="-1" type="button">All</button><button aria-pressed="false" data-group="0" type="button">LIBERO</button><button aria-pressed="false" data-group="1" type="button">LIBERO+</button><button aria-pressed="false" data-group="2" type="button">LIBERO-Pro</button></div><div class="video-grid"><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/spatial-1.mp4" type="button">
 <span class="clip-screen" style="background-image:url(assets/videos/spatial-1.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/spatial-1.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Spatial</span></span>
 <span class="clip-instruction">“pick up the black bowl between the plate and the ramekin and place it on the plate”</span></button><button aria-haspopup="dialog" class="video-card group-0" data-benchmark-group="0" data-file="assets/videos/spatial-2.mp4" type="button">
 <span class="clip-screen" style="background-image:url(assets/videos/spatial-2.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/spatial-2.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO · Spatial</span></span>
@@ -150,7 +335,7 @@
 <span class="clip-instruction">“open the cabinet’s middle drawer”</span></button><button aria-haspopup="dialog" class="video-card group-2" data-benchmark-group="2" data-file="assets/videos/pro-task.mp4" type="button">
 <span class="clip-screen" style="background-image:url(assets/videos/pro-task.jpg)"><video aria-hidden="true" height="512" loop="" muted="" playsinline="" poster="assets/videos/pro-task.jpg" preload="none" width="512"></video><span class="clip-label">LIBERO-Pro · Task</span></span>
 <span class="clip-instruction">“put the left moka pot on the stove”</span></button></div></section>
-  <section id="citation"><div class="citation-top"><div><p class="eyebrow">06 · Citation</p><h2>BibTeX</h2></div><button type="button" id="copy-citation"><span class="copy-icons" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><span aria-live="polite">Copy BibTeX</span></button></div>
+  <section id="citation"><div class="citation-top"><div><p class="eyebrow">07 · Citation</p><h2>BibTeX</h2></div><button type="button" id="copy-citation"><span class="copy-icons" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><span aria-live="polite">Copy BibTeX</span></button></div>
     <pre><code>@article{yuan2026grasla,
   title   = {{GraSLA}: A Lightweight Spatial-Language-Action Model with Grasp Hypotheses as Geometric Priors},
   author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Lu, Siqi and Lv, Yinzhen
