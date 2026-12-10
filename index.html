@@ -120,35 +120,45 @@
         <img src="assets/real-world-platform.jpg" width="1200" height="1017" alt="Real-world dual-view Franka Research 3 platform setup with third-person and wrist-view RealSense D435 cameras and task objects" loading="lazy">
         <span class="enlarge-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8"/></svg></span>
       </button>
-      <figcaption>Dual-view Franka Research 3 workspace with third-person and wrist-mounted RealSense D435 cameras and all four physical task object sets.</figcaption>
+      <figcaption>Dual-view Franka Research 3 setup with third-person and wrist-mounted RealSense D435 cameras and task objects.</figcaption>
     </figure>
 
-    <div class="rw-setup-card">
-      <div class="rw-setup-head">
-        <h3>Platform &amp; Tasks</h3>
-        <div class="rw-spec-chips" aria-label="Hardware and evaluation protocol">
-          <span>Franka Research 3</span>
-          <span>2× RealSense D435</span>
-          <span>50 trials / task</span>
-        </div>
+    <div class="rw-setup-card rw-protocol-card">
+      <div class="rw-card-head">
+        <p class="rw-card-kicker">Setup</p>
+        <h3>Hardware &amp; Protocol</h3>
       </div>
-      <p class="rw-setup-lead">Physical experiments are conducted on a <strong>Franka Research 3</strong> robot equipped with third-person and wrist-view <strong>RealSense D435</strong> cameras. We evaluate GraSLA against <strong>π<sub>0.5</sub></strong> across four manipulation tasks over <strong>50 trials per task</strong> (200 trials total) under identical demonstrations and evaluation settings.</p>
+      <p class="rw-setup-lead">Evaluated on a <strong>Franka Research 3</strong> robot with dual <strong>RealSense D435</strong> views against <strong>π<sub>0.5</sub></strong> using identical demonstrations and evaluation settings.</p>
+      <dl class="rw-spec-list">
+        <div><dt>Robot</dt><dd>Franka Research 3</dd></div>
+        <div><dt>Cameras</dt><dd>2× RealSense D435</dd></div>
+        <div><dt>Views</dt><dd>Third-person + Wrist</dd></div>
+        <div><dt>Trials</dt><dd>50 / task (200 total)</dd></div>
+        <div><dt>Baseline</dt><dd>π<sub>0.5</sub> (shared demos)</dd></div>
+      </dl>
+    </div>
+
+    <div class="rw-setup-card rw-tasks-card">
+      <div class="rw-card-head">
+        <p class="rw-card-kicker">Benchmark</p>
+        <h3>Four Physical Tasks</h3>
+      </div>
       <ol class="rw-task-list">
         <li>
           <strong>Drawer Storage</strong>
-          <span>Pull open a cabinet drawer, place an object inside, and push the drawer closed.</span>
+          <span>Open drawer, place object inside, and push closed.</span>
         </li>
         <li>
           <strong>Cylinder Insertion</strong>
-          <span>Pick up an upright cylinder and insert it into a hole on a wooden base.</span>
+          <span>Pick upright cylinder and insert into wooden base.</span>
         </li>
         <li>
           <strong>Eraser Placement</strong>
-          <span>Pick up an eraser from the table and place it into a container.</span>
+          <span>Pick eraser from table and place into container.</span>
         </li>
         <li>
           <strong>Red Object Collection</strong>
-          <span>Pick red objects from multi-colored items and place them onto a plate.</span>
+          <span>Pick red objects from clutter and place onto plate.</span>
         </li>
       </ol>
     </div>
