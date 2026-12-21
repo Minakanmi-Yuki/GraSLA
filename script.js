@@ -540,6 +540,24 @@ function modelLegend(node, highlight) {
 })();
 
 (() => {
+  const showcase = document.querySelector('#demo .video-showcase');
+  const demoVideo = showcase?.querySelector('#showcase-demo-video');
+  if (!showcase || !demoVideo) return;
+  let inView = false;
+  function syncDemoPlayback() {
+    const modalOpen = document.querySelector('#video-viewer')?.open;
+    if (inView && !document.hidden && !modalOpen) demoVideo.play().catch(() => {});
+    else demoVideo.pause();
+  }
+  const obs = new IntersectionObserver(entries => {
+    inView = entries.some(e => e.isIntersecting);
+    syncDemoPlayback();
+  }, { threshold: 0.15 });
+  obs.observe(showcase);
+  document.addEventListener('visibilitychange', syncDemoPlayback);
+})();
+
+(() => {
   const simCards = [...document.querySelectorAll('.video-card')];
   const realCards = [...document.querySelectorAll('.rw-video-card')];
   const allCards = [...simCards, ...realCards];
@@ -662,7 +680,7 @@ function modelLegend(node, highlight) {
   updateHeader();
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const panels = document.querySelectorAll('#overview .abstract-card, #overview .paper-figure, #method .paper-figure, .score-comparison, #efficiency, .ab-panel, #real-world .rw-platform-figure, #real-world .rw-setup-card, #real-world .rw-video-grid, #real-world .rw-results-card, #rollouts .video-grid, #citation pre');
+  const panels = document.querySelectorAll('#overview .abstract-card, #overview .paper-figure, #demo .video-showcase, #method .paper-figure, .score-comparison, #efficiency, .ab-panel, #real-world .rw-platform-figure, #real-world .rw-setup-card, #real-world .rw-video-grid, #real-world .rw-results-card, #rollouts .video-grid, #citation pre');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.intersectionRatio >= .12) reveal(entry.target);
