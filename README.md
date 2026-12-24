@@ -2,8 +2,8 @@
 
 [![Paper](https://img.shields.io/badge/arXiv-2611.15659-b31b1b)](https://arxiv.org/abs/2611.15659)
 [![Project Page](https://img.shields.io/badge/Project-Page-0f766e)](https://minakanmi-yuki.github.io/GraSLA/)
-[![Model](https://img.shields.io/badge/Hugging%20Face-Model-ffd21e)](https://huggingface.co/jibaoyuan/GraSLA)
-[![Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e)](https://huggingface.co/datasets/jibaoyuan/GraSLA-LIBERO)
+[![Model](https://img.shields.io/badge/Hugging%20Face-Model-ffd21e)](https://huggingface.co/jibaoyuan/GraSLA-Models)
+[![Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e)](https://huggingface.co/datasets/jibaoyuan/GraSLA-Datasets)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 [![Cite](https://img.shields.io/badge/Cite-BibTeX-green)](#citation)
 
