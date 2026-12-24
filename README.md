@@ -2,6 +2,9 @@
 
 [![Paper](https://img.shields.io/badge/arXiv-2611.15659-b31b1b)](https://arxiv.org/abs/2611.15659)
 [![Project Page](https://img.shields.io/badge/Project-Page-0f766e)](https://minakanmi-yuki.github.io/GraSLA/)
+[![Demo](https://img.shields.io/badge/Demo-1%3A26-0f766e)](https://minakanmi-yuki.github.io/GraSLA/#demo)
+[![Paper Video](https://img.shields.io/badge/Paper%20Video-7%3A07-FF0000)](https://www.youtube.com/watch?v=FY_sRgdKLm0)
+<br>
 [![Model](https://img.shields.io/badge/Hugging%20Face-Model-ffd21e)](https://huggingface.co/jibaoyuan/GraSLA-Models)
 [![Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-ffd21e)](https://huggingface.co/datasets/jibaoyuan/GraSLA-Datasets)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
